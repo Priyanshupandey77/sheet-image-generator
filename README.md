@@ -1,40 +1,82 @@
-# 🖼️ Sheet Image Generator
+# Sheet Image Generator — Bulk Personalized Graphics Automation
 
-Sheet Image Generator is a modern web application built with **Next.js**, **React**, and **TypeScript** that automates the process of generating personalized images from data stored in Google Sheets. Instead of manually creating images for each individual, users can simply provide a Google Sheets URL, fetch the spreadsheet data, and generate customized images in a fast and efficient workflow.
+**Sheet Image Generator** is a full-stack **Next.js 15 & TypeScript** application that automates bulk creation of personalized graphics—such as event certificates, ID cards, passes, and invitations—directly from **Google Sheets** records.
 
-The application securely communicates with the **Google Sheets API** through **Next.js API Routes**, ensuring that API keys remain protected while eliminating the need for a separate backend server. It validates the provided spreadsheet, retrieves the records, and displays them in an organized interface where users can preview and manage the data before generating images.
+🔗 **Live App:** *(Add your Vercel URL here)*
 
-Designed with performance and usability in mind, the project features a clean, responsive interface and a streamlined workflow for bulk image generation. It is suitable for creating certificates, ID cards, event passes, invitations, promotional banners, greeting cards, and other personalized graphics using spreadsheet data.
+---
 
-## ✨ Features
+## 🏗️ System Architecture
 
-- 📄 Fetch data directly from a Google Sheets URL.
-- ✅ Validate spreadsheet URLs before processing.
-- 👥 Display records in a clean and organized interface.
-- 🖼️ Generate personalized images dynamically from spreadsheet data.
-- ⚡ Fast and responsive user experience.
-- 🔒 Secure API communication using Next.js API Routes.
-- ☁️ Easy deployment on Vercel without a separate backend.
+```mermaid
+flowchart LR
+    UI[Next.js App Router UI] -->|Sheet URL| Route[Next.js Server API Route]
+    Route -->|Extract & Validate Sheet ID| Sheets[Google Sheets API v4]
+    Sheets -->|Structured Row Records| Route
+    Route -->|Sanitized JSON Payload| UI
+    UI -->|Dynamic Canvas / Template Engine| Output[Personalized Bulk Images]
+```
+
+---
+
+## 🧠 Engineering Highlights & Trade-offs
+* **Zero-Exposure API Security:** Routes all Google Sheets API requests through server-side **Next.js API Routes**, keeping API credentials completely off the client bundle while avoiding the overhead of a standalone backend service.
+* **Resilient URL & Schema Validation:** Parses varying Google Sheets URL formats to extract spreadsheet IDs and validates row/header structures before rendering, preventing broken templates on malformed or empty cells.
+* **Client-Side Bulk Rendering Pipeline:** Maps validated spreadsheet rows onto customizable templates with live record previews so users can verify alignment and text overflow before generating assets.
+
+---
+
+## ✨ Core Features
+* **Direct Google Sheets Integration:** Paste any accessible Google Sheets URL to fetch and parse tabular records automatically.
+* **Interactive Record Preview:** Inspect, verify, and manage parsed spreadsheet entries in a responsive table/card view prior to generation.
+* **Automated Bulk Generation:** Dynamically populates text fields across templates for certificates, ID badges, invitations, and promotional banners.
+* **Serverless Deployment:** Built on Next.js 15 App Router for single-click deployment on Vercel.
+
+---
 
 ## 🛠️ Tech Stack
+* **Framework:** Next.js 15 (App Router), React, TypeScript
+* **Styling:** CSS Modules
+* **Backend / API Layer:** Next.js API Routes, Google Sheets API v4
+* **Deployment:** Vercel
 
-### Frontend
-- Next.js 15 (App Router)
-- React
-- TypeScript
-- CSS Modules
+---
 
-### Backend
-- Next.js API Routes
+## ⚙️ Local Setup
 
-### APIs & Services
-- Google Sheets API
+### 1. Clone the repository
+```bash
+git clone https://github.com
+cd sheet-image-generator
+```
 
-### Development Tools
-- Git
-- GitHub
-- Vercel
-- npm
+### 2. Install dependencies
+```bash
+npm install
+```
 
-This project demonstrates practical full-stack development with **Next.js**, **TypeScript**, **Google Sheets API**, and **server-side API routes**, showcasing how modern web technologies can automate repetitive tasks and simplify bulk image generation workflows.
-Priyanshu Pandey
+### 3. Configure environment variables
+Create a `.env.local` file in the root directory:
+```env
+GOOGLE_SHEETS_API_KEY=your_google_cloud_api_key
+```
+
+### 4. Run the development server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 🗺️ Roadmap
+* [ ] One-click `.zip` archive download for batch-generated PNG/PDF files
+* [ ] Drag-and-drop custom template upload with visual coordinate mapping
+* [ ] QR code and dynamic barcode field injection per row
+
+---
+
+## 👨‍💻 Author
+**Priyanshu Kumar Pandey**  
+[GitHub](https://github.com) • [LinkedIn](https://linkedin.com)
+
